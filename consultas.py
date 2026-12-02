@@ -123,3 +123,35 @@ def alterar_consulta():
             return
 
     print("\nConsulta não encontrada!")
+
+
+def excluir_consulta():
+    print("\n===== EXCLUSÃO DE CONSULTA =====")
+
+    if not consultas:
+        print("\nNenhuma consulta cadastrada.")
+        return
+
+    try:
+        id_consulta = int(input("Digite o ID da consulta: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for consulta in consultas:
+        if consulta["id"] == id_consulta:
+
+            confirmacao = input(
+                f"Deseja realmente excluir a consulta de "
+                f"{consulta['data']}? (s/n): "
+            ).strip().lower()
+
+            if confirmacao == "s":
+                consultas.remove(consulta)
+                print("\nConsulta excluída com sucesso!")
+            else:
+                print("\nExclusão cancelada.")
+
+            return
+
+    print("\nConsulta não encontrada!")
