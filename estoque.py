@@ -144,3 +144,38 @@ def alterar_produto():
 
     print("\nProduto alterado com sucesso!")
 
+def excluir_produto():
+    print("\n===== EXCLUIR PRODUTO =====")
+
+    if not produtos:
+        print("\nNenhum produto cadastrado.")
+        return
+
+    consultar_produtos()
+
+    try:
+        id_produto = int(input("\nDigite o ID do produto que deseja excluir: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    produto_encontrado = None
+
+    for produto in produtos:
+        if produto["id"] == id_produto:
+            produto_encontrado = produto
+            break
+
+    if produto_encontrado is None:
+        print("\nErro: produto não encontrado!")
+        return
+
+    confirmacao = input(
+        f"Deseja realmente excluir {produto_encontrado['nome']}? (s/n): "
+    ).strip().lower()
+
+    if confirmacao == "s":
+        produtos.remove(produto_encontrado)
+        print("\nProduto excluído com sucesso!")
+    else:
+        print("\nExclusão cancelada.")
