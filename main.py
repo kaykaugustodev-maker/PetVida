@@ -29,6 +29,13 @@ from funcionarios import (
     excluir_funcionario
 )
 
+from estoque import (
+    cadastrar_produto,
+    consultar_produtos,
+    alterar_produto,
+    excluir_produto
+)
+
 
 def menu_clientes_animais():
     while True:
@@ -43,7 +50,7 @@ def menu_clientes_animais():
         print("8 - Excluir animal")
         print("0 - Voltar ao menu principal")
 
-        opcao = input("\nDigite a opção desejada: ")
+        opcao = input("\nEscolha uma opção: ")
 
         if opcao == "1":
             cadastrar_cliente()
@@ -64,7 +71,7 @@ def menu_clientes_animais():
         elif opcao == "0":
             break
         else:
-            print("\nOpção inválida! Tente novamente.")
+            print("\nOpção inválida!")
 
 
 def menu_consultas():
@@ -76,7 +83,7 @@ def menu_consultas():
         print("4 - Excluir consulta")
         print("0 - Voltar ao menu principal")
 
-        opcao = input("\nDigite a opção desejada: ")
+        opcao = input("\nEscolha uma opção: ")
 
         if opcao == "1":
             cadastrar_consulta(animais)
@@ -89,7 +96,7 @@ def menu_consultas():
         elif opcao == "0":
             break
         else:
-            print("\nOpção inválida! Tente novamente.")
+            print("\nOpção inválida!")
 
 
 def menu_funcionarios():
@@ -101,7 +108,7 @@ def menu_funcionarios():
         print("4 - Excluir funcionário")
         print("0 - Voltar ao menu principal")
 
-        opcao = input("\nDigite a opção desejada: ")
+        opcao = input("\nEscolha uma opção: ")
 
         if opcao == "1":
             cadastrar_funcionario()
@@ -114,31 +121,53 @@ def menu_funcionarios():
         elif opcao == "0":
             break
         else:
-            print("\nOpção inválida! Tente novamente.")
+            print("\nOpção inválida!")
+
+
+def menu_estoque():
+    while True:
+        print("\n===== GESTÃO DE ESTOQUE =====")
+        print("1 - Cadastrar produto")
+        print("2 - Consultar produtos")
+        print("3 - Alterar produto")
+        print("4 - Excluir produto")
+        print("0 - Voltar ao menu principal")
+
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+            cadastrar_produto()
+        elif opcao == "2":
+            consultar_produtos()
+        elif opcao == "3":
+            alterar_produto()
+        elif opcao == "4":
+            excluir_produto()
+        elif opcao == "0":
+            break
+        else:
+            print("\nOpção inválida!")
 
 
 def exibir_menu():
-    print("\n" + "=" * 45)
-    print("                 PETVIDA")
-    print("       SISTEMA DE GESTÃO VETERINÁRIA")
-    print("=" * 45)
-
-    print("\n1 - Gestão de Clientes e Animais")
-    print("2 - Gestão de Consultas")
-    print("3 - Gestão de Funcionários")
-    print("4 - Gestão de Estoque")
-    print("5 - Gestão de Vendas")
-    print("6 - Relatórios Gerenciais")
-    print("0 - Sair do Sistema")
-
-    print("=" * 45)
+    print("\n================================")
+    print("       SISTEMA PETVIDA")
+    print("================================")
+    print("1 - Clientes e Animais")
+    print("2 - Consultas")
+    print("3 - Funcionários")
+    print("4 - Estoque")
+    print("5 - Vendas")
+    print("6 - Relatórios")
+    print("0 - Sair")
+    print("================================")
 
 
 def iniciar_sistema():
     while True:
         exibir_menu()
 
-        opcao = input("Digite a opção desejada: ")
+        opcao = input("\nEscolha uma opção: ")
 
         if opcao == "1":
             menu_clientes_animais()
@@ -147,17 +176,16 @@ def iniciar_sistema():
         elif opcao == "3":
             menu_funcionarios()
         elif opcao == "4":
-            print("\nÁrea de Estoque em desenvolvimento!")
+            menu_estoque()
         elif opcao == "5":
-            print("\nÁrea de Vendas em desenvolvimento!")
+            print("\nMódulo de vendas em desenvolvimento.")
         elif opcao == "6":
-            print("\nÁrea de Relatórios em desenvolvimento!")
+            print("\nMódulo de relatórios em desenvolvimento.")
         elif opcao == "0":
-            print("\nObrigado por utilizar o sistema PetVida!")
+            print("\nObrigado por utilizar o PetVida!")
             break
         else:
-            print("\nOpção inválida! Tente novamente.")
+            print("\nOpção inválida!")
 
 
 iniciar_sistema()
-
