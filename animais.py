@@ -142,3 +142,35 @@ def alterar_animal():
             return
 
     print("\nAnimal não encontrado!")
+
+
+def excluir_animal():
+    print("\n===== EXCLUSÃO DE ANIMAL =====")
+
+    if not animais:
+        print("\nNenhum animal cadastrado.")
+        return
+
+    try:
+        id_animal = int(input("Digite o ID do animal: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for animal in animais:
+        if animal["id"] == id_animal:
+
+            confirmacao = input(
+                f"Deseja realmente excluir {animal['nome']}? (s/n): "
+            ).strip().lower()
+
+            if confirmacao == "s":
+                animais.remove(animal)
+                print("\nAnimal excluído com sucesso!")
+            else:
+                print("\nExclusão cancelada.")
+
+            return
+
+    print("\nAnimal não encontrado!")
+
