@@ -48,3 +48,20 @@ def cadastrar_funcionario():
     funcionarios.append(novo_funcionario)
 
     print("\nFuncionário cadastrado com sucesso!")
+
+
+def consultar_funcionarios():
+    print("\n===== FUNCIONÁRIOS CADASTRADOS =====")
+
+    if not funcionarios:
+        print("\nNenhum funcionário cadastrado.")
+        return
+
+    for funcionario in funcionarios:
+        print("-" * 40)
+        print(f"ID: {funcionario['id']}")
+        print(f"Nome: {funcionario['nome']}")
+        print(f"CPF: {funcionario['cpf']}")
+        print(f"Telefone: {funcionario['telefone']}")
+        print(f"Cargo: {funcionario['cargo']}")
+        print(f"Salário: R$ {funcionario['salario']:.2f}")
