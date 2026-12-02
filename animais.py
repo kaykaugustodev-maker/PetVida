@@ -64,3 +64,27 @@ def cadastrar_animal(clientes):
     animais.append(novo_animal)
 
     print("\nAnimal cadastrado com sucesso!")
+
+
+def consultar_animais(clientes):
+    print("\n===== ANIMAIS CADASTRADOS =====")
+
+    if not animais:
+        print("\nNenhum animal cadastrado.")
+        return
+
+    for animal in animais:
+        tutor = "Tutor não encontrado"
+
+        for cliente in clientes:
+            if cliente["id"] == animal["id_cliente"]:
+                tutor = cliente["nome"]
+                break
+
+        print("-" * 35)
+        print(f"ID: {animal['id']}")
+        print(f"Nome: {animal['nome']}")
+        print(f"Espécie: {animal['especie']}")
+        print(f"Raça: {animal['raca']}")
+        print(f"Idade: {animal['idade']} anos")
+        print(f"Tutor: {tutor}")
