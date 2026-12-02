@@ -65,3 +65,57 @@ def consultar_funcionarios():
         print(f"Telefone: {funcionario['telefone']}")
         print(f"Cargo: {funcionario['cargo']}")
         print(f"Salário: R$ {funcionario['salario']:.2f}")
+
+
+def alterar_funcionario():
+    print("\n===== ALTERAÇÃO DE FUNCIONÁRIO =====")
+
+    if not funcionarios:
+        print("\nNenhum funcionário cadastrado.")
+        return
+
+    try:
+        id_funcionario = int(input("Digite o ID do funcionário: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for funcionario in funcionarios:
+        if funcionario["id"] == id_funcionario:
+
+            print(f"\nFuncionário encontrado: {funcionario['nome']}")
+            print("Pressione ENTER para manter o dado atual.")
+
+            nome = input("Novo nome: ").strip()
+            telefone = input("Novo telefone: ").strip()
+            cargo = input("Novo cargo: ").strip()
+            salario = input("Novo salário: ").strip()
+
+            if salario:
+                try:
+                    novo_salario = float(salario.replace(",", "."))
+
+                    if novo_salario <= 0:
+                        print("\nErro: o salário deve ser maior que zero!")
+                        return
+
+                except ValueError:
+                    print("\nErro: digite um salário válido!")
+                    return
+
+            if nome:
+                funcionario["nome"] = nome
+
+            if telefone:
+                funcionario["telefone"] = telefone
+
+            if cargo:
+                funcionario["cargo"] = cargo
+
+            if salario:
+                funcionario["salario"] = novo_salario
+
+            print("\nFuncionário alterado com sucesso!")
+            return
+
+    print("\nFuncionário não encontrado!")
