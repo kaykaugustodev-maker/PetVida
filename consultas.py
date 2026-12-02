@@ -81,3 +81,45 @@ def consultar_consultas(animais):
         print(f"Horário: {consulta['horario']}")
         print(f"Veterinário: {consulta['veterinario']}")
         print(f"Motivo: {consulta['descricao']}")
+
+
+def alterar_consulta():
+    print("\n===== ALTERAÇÃO DE CONSULTA =====")
+
+    if not consultas:
+        print("\nNenhuma consulta cadastrada.")
+        return
+
+    try:
+        id_consulta = int(input("Digite o ID da consulta: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for consulta in consultas:
+        if consulta["id"] == id_consulta:
+
+            print("\nConsulta encontrada!")
+            print("Pressione ENTER para manter o dado atual.")
+
+            data = input("Nova data: ").strip()
+            horario = input("Novo horário: ").strip()
+            veterinario = input("Novo veterinário: ").strip()
+            descricao = input("Novo motivo: ").strip()
+
+            if data:
+                consulta["data"] = data
+
+            if horario:
+                consulta["horario"] = horario
+
+            if veterinario:
+                consulta["veterinario"] = veterinario
+
+            if descricao:
+                consulta["descricao"] = descricao
+
+            print("\nConsulta alterada com sucesso!")
+            return
+
+    print("\nConsulta não encontrada!")
