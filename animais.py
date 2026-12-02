@@ -88,3 +88,57 @@ def consultar_animais(clientes):
         print(f"Raça: {animal['raca']}")
         print(f"Idade: {animal['idade']} anos")
         print(f"Tutor: {tutor}")
+
+
+def alterar_animal():
+    print("\n===== ALTERAÇÃO DE ANIMAL =====")
+
+    if not animais:
+        print("\nNenhum animal cadastrado.")
+        return
+
+    try:
+        id_animal = int(input("Digite o ID do animal: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for animal in animais:
+        if animal["id"] == id_animal:
+
+            print(f"\nAnimal encontrado: {animal['nome']}")
+            print("Pressione ENTER para manter o dado atual.")
+
+            nome = input("Novo nome: ").strip()
+            especie = input("Nova espécie: ").strip()
+            raca = input("Nova raça: ").strip()
+            idade = input("Nova idade: ").strip()
+
+            if idade:
+                try:
+                    nova_idade = int(idade)
+
+                    if nova_idade < 0:
+                        print("\nErro: a idade não pode ser negativa!")
+                        return
+
+                except ValueError:
+                    print("\nErro: a idade deve ser um número inteiro!")
+                    return
+
+            if nome:
+                animal["nome"] = nome
+
+            if especie:
+                animal["especie"] = especie
+
+            if raca:
+                animal["raca"] = raca
+
+            if idade:
+                animal["idade"] = nova_idade
+
+            print("\nAnimal alterado com sucesso!")
+            return
+
+    print("\nAnimal não encontrado!")
