@@ -119,3 +119,34 @@ def alterar_funcionario():
             return
 
     print("\nFuncionário não encontrado!")
+
+
+def excluir_funcionario():
+    print("\n===== EXCLUSÃO DE FUNCIONÁRIO =====")
+
+    if not funcionarios:
+        print("\nNenhum funcionário cadastrado.")
+        return
+
+    try:
+        id_funcionario = int(input("Digite o ID do funcionário: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    for funcionario in funcionarios:
+        if funcionario["id"] == id_funcionario:
+
+            confirmacao = input(
+                f"Deseja realmente excluir {funcionario['nome']}? (s/n): "
+            ).strip().lower()
+
+            if confirmacao == "s":
+                funcionarios.remove(funcionario)
+                print("\nFuncionário excluído com sucesso!")
+            else:
+                print("\nExclusão cancelada.")
+
+            return
+
+    print("\nFuncionário não encontrado!")
