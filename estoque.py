@@ -52,3 +52,20 @@ def cadastrar_produto():
     produtos.append(novo_produto)
 
     print("\nProduto cadastrado com sucesso!")
+
+def consultar_produtos():
+    print("\n===== PRODUTOS EM ESTOQUE =====")
+
+    if not produtos:
+        print("\nNenhum produto cadastrado.")
+        return
+
+    for produto in produtos:
+        print(f"\nID: {produto['id']}")
+        print(f"Nome: {produto['nome']}")
+        print(f"Categoria: {produto['categoria']}")
+        print(f"Quantidade: {produto['quantidade']}")
+        print(f"Preço: R$ {produto['preco']:.2f}")
+
+        if produto["quantidade"] <= 5:
+            print("ATENÇÃO: Estoque baixo!")
