@@ -22,6 +22,14 @@ from consultas import (
     excluir_consulta
 )
 
+from funcionarios import (
+    cadastrar_funcionario,
+    consultar_funcionarios,
+    alterar_funcionario,
+    excluir_funcionario
+)
+
+
 def menu_clientes_animais():
     while True:
         print("\n===== CLIENTES E ANIMAIS =====")
@@ -58,6 +66,7 @@ def menu_clientes_animais():
         else:
             print("\nOpção inválida! Tente novamente.")
 
+
 def menu_consultas():
     while True:
         print("\n===== GESTÃO DE CONSULTAS =====")
@@ -82,6 +91,32 @@ def menu_consultas():
         else:
             print("\nOpção inválida! Tente novamente.")
 
+
+def menu_funcionarios():
+    while True:
+        print("\n===== GESTÃO DE FUNCIONÁRIOS =====")
+        print("1 - Cadastrar funcionário")
+        print("2 - Consultar funcionários")
+        print("3 - Alterar funcionário")
+        print("4 - Excluir funcionário")
+        print("0 - Voltar ao menu principal")
+
+        opcao = input("\nDigite a opção desejada: ")
+
+        if opcao == "1":
+            cadastrar_funcionario()
+        elif opcao == "2":
+            consultar_funcionarios()
+        elif opcao == "3":
+            alterar_funcionario()
+        elif opcao == "4":
+            excluir_funcionario()
+        elif opcao == "0":
+            break
+        else:
+            print("\nOpção inválida! Tente novamente.")
+
+
 def exibir_menu():
     print("\n" + "=" * 45)
     print("                 PETVIDA")
@@ -98,6 +133,7 @@ def exibir_menu():
 
     print("=" * 45)
 
+
 def iniciar_sistema():
     while True:
         exibir_menu()
@@ -109,7 +145,7 @@ def iniciar_sistema():
         elif opcao == "2":
             menu_consultas()
         elif opcao == "3":
-            print("\nÁrea de Funcionários em desenvolvimento!")
+            menu_funcionarios()
         elif opcao == "4":
             print("\nÁrea de Estoque em desenvolvimento!")
         elif opcao == "5":
@@ -122,4 +158,6 @@ def iniciar_sistema():
         else:
             print("\nOpção inválida! Tente novamente.")
 
+
 iniciar_sistema()
+
