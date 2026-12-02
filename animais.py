@@ -1,0 +1,66 @@
+
+# Lista que armazenará os animais em memória
+animais = []
+
+
+def cadastrar_animal(clientes):
+    print("\n===== CADASTRO DE ANIMAL =====")
+
+    if not clientes:
+        print("\nNenhum cliente cadastrado. Cadastre um tutor primeiro.")
+        return
+
+    print("\n===== CLIENTES CADASTRADOS =====")
+
+    for cliente in clientes:
+        print(f"ID: {cliente['id']} | Nome: {cliente['nome']}")
+
+    try:
+        id_cliente = int(input("\nDigite o ID do tutor: "))
+    except ValueError:
+        print("\nErro: digite um ID válido!")
+        return
+
+    tutor = None
+
+    for cliente in clientes:
+        if cliente["id"] == id_cliente:
+            tutor = cliente
+            break
+
+    if tutor is None:
+        print("\nErro: tutor não encontrado!")
+        return
+
+    nome = input("Nome do animal: ").strip()
+    especie = input("Espécie (cão, gato etc.): ").strip()
+    raca = input("Raça: ").strip()
+    idade = input("Idade do animal: ").strip()
+
+    if not nome or not especie or not raca or not idade:
+        print("\nErro: todos os campos são obrigatórios!")
+        return
+
+    try:
+        idade = int(idade)
+
+        if idade < 0:
+            print("\nErro: a idade não pode ser negativa!")
+            return
+
+    except ValueError:
+        print("\nErro: a idade deve ser um número inteiro!")
+        return
+
+    novo_animal = {
+        "id": len(animais) + 1,
+        "nome": nome,
+        "especie": especie,
+        "raca": raca,
+        "idade": idade,
+        "id_cliente": id_cliente
+    }
+
+    animais.append(novo_animal)
+
+    print("\nAnimal cadastrado com sucesso!")
