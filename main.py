@@ -1,4 +1,66 @@
 
+from clientes import (
+    clientes,
+    cadastrar_cliente,
+    consultar_clientes,
+    alterar_cliente,
+    excluir_cliente
+)
+
+from animais import (
+    cadastrar_animal,
+    consultar_animais,
+    alterar_animal,
+    excluir_animal
+)
+
+
+def menu_clientes_animais():
+    while True:
+        print("\n===== CLIENTES E ANIMAIS =====")
+        print("1 - Cadastrar cliente")
+        print("2 - Consultar clientes")
+        print("3 - Alterar cliente")
+        print("4 - Excluir cliente")
+        print("5 - Cadastrar animal")
+        print("6 - Consultar animais")
+        print("7 - Alterar animal")
+        print("8 - Excluir animal")
+        print("0 - Voltar ao menu principal")
+
+        opcao = input("\nDigite a opção desejada: ")
+
+        if opcao == "1":
+            cadastrar_cliente()
+
+        elif opcao == "2":
+            consultar_clientes()
+
+        elif opcao == "3":
+            alterar_cliente()
+
+        elif opcao == "4":
+            excluir_cliente()
+
+        elif opcao == "5":
+            cadastrar_animal(clientes)
+
+        elif opcao == "6":
+            consultar_animais(clientes)
+
+        elif opcao == "7":
+            alterar_animal()
+
+        elif opcao == "8":
+            excluir_animal()
+
+        elif opcao == "0":
+            break
+
+        else:
+            print("\nOpção inválida! Tente novamente.")
+
+
 def exibir_menu():
     print("\n" + "=" * 45)
     print("                 PETVIDA")
@@ -23,7 +85,7 @@ def iniciar_sistema():
         opcao = input("Digite a opção desejada: ")
 
         if opcao == "1":
-            print("\nÁrea de Clientes e Animais em desenvolvimento!")
+            menu_clientes_animais()
 
         elif opcao == "2":
             print("\nÁrea de Consultas em desenvolvimento!")
@@ -49,3 +111,4 @@ def iniciar_sistema():
 
 
 iniciar_sistema()
+
