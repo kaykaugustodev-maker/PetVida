@@ -57,3 +57,27 @@ def cadastrar_consulta(animais):
     consultas.append(nova_consulta)
 
     print("\nConsulta cadastrada com sucesso!")
+
+
+def consultar_consultas(animais):
+    print("\n===== CONSULTAS CADASTRADAS =====")
+
+    if not consultas:
+        print("\nNenhuma consulta cadastrada.")
+        return
+
+    for consulta in consultas:
+        nome_animal = "Animal não encontrado"
+
+        for animal in animais:
+            if animal["id"] == consulta["id_animal"]:
+                nome_animal = animal["nome"]
+                break
+
+        print("-" * 40)
+        print(f"ID da consulta: {consulta['id']}")
+        print(f"Animal: {nome_animal}")
+        print(f"Data: {consulta['data']}")
+        print(f"Horário: {consulta['horario']}")
+        print(f"Veterinário: {consulta['veterinario']}")
+        print(f"Motivo: {consulta['descricao']}")
