@@ -73,3 +73,9 @@ Os dados são armazenados em listas na memória durante a execução do programa
 ## Licença
 
 Projeto acadêmico desenvolvido para fins educacionais.
+
+## Controle de versão
+
+O desenvolvimento do PetVida foi acompanhado pelo Git e GitHub, utilizando commits para registrar as alterações realizadas no código.
+
+O projeto também utiliza branches e Pull Requests para organizar as modificações antes de integrá-las à branch principal.
