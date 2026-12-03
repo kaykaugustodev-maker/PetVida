@@ -73,3 +73,16 @@ def cadastrar_venda(produtos):
     print(f"Valor total: R$ {valor_total:.2f}")
     print(f"Estoque restante: {produto_encontrado['quantidade']}")
 
+def consultar_vendas():
+    print("\n===== HISTÓRICO DE VENDAS =====")
+
+    if not vendas:
+        print("\nNenhuma venda registrada.")
+        return
+
+    for venda in vendas:
+        print(f"\nID da venda: {venda['id']}")
+        print(f"Produto: {venda['nome_produto']}")
+        print(f"Quantidade: {venda['quantidade']}")
+        print(f"Valor unitário: R$ {venda['valor_unitario']:.2f}")
+        print(f"Valor total: R$ {venda['valor_total']:.2f}")
