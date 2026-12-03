@@ -16,6 +16,7 @@ from animais import (
 )
 
 from consultas import (
+    consultas,
     cadastrar_consulta,
     consultar_consultas,
     alterar_consulta,
@@ -23,6 +24,7 @@ from consultas import (
 )
 
 from funcionarios import (
+    funcionarios,
     cadastrar_funcionario,
     consultar_funcionarios,
     alterar_funcionario,
@@ -38,9 +40,12 @@ from estoque import (
 )
 
 from vendas import (
+    vendas,
     cadastrar_venda,
     consultar_vendas
 )
+
+from relatorios import gerar_relatorio_geral
 
 
 def menu_clientes_animais():
@@ -110,8 +115,8 @@ def menu_funcionarios():
         print("\n===== GESTÃO DE FUNCIONÁRIOS =====")
         print("1 - Cadastrar funcionário")
         print("2 - Consultar funcionários")
-        print("3 - Alterar funcionário")
-        print("4 - Excluir funcionário")
+        print("3 - Alterar funcionários")
+        print("4 - Excluir funcionários")
         print("0 - Voltar ao menu principal")
 
         opcao = input("\nEscolha uma opção: ")
@@ -205,7 +210,14 @@ def iniciar_sistema():
         elif opcao == "5":
             menu_vendas()
         elif opcao == "6":
-            print("\nMódulo de relatórios em desenvolvimento.")
+            gerar_relatorio_geral(
+                clientes,
+                animais,
+                consultas,
+                funcionarios,
+                produtos,
+                vendas
+            )
         elif opcao == "0":
             print("\nObrigado por utilizar o PetVida!")
             break
