@@ -30,10 +30,16 @@ from funcionarios import (
 )
 
 from estoque import (
+    produtos,
     cadastrar_produto,
     consultar_produtos,
     alterar_produto,
     excluir_produto
+)
+
+from vendas import (
+    cadastrar_venda,
+    consultar_vendas
 )
 
 
@@ -149,6 +155,25 @@ def menu_estoque():
             print("\nOpção inválida!")
 
 
+def menu_vendas():
+    while True:
+        print("\n===== GESTÃO DE VENDAS =====")
+        print("1 - Registrar venda")
+        print("2 - Consultar histórico de vendas")
+        print("0 - Voltar ao menu principal")
+
+        opcao = input("\nEscolha uma opção: ")
+
+        if opcao == "1":
+            cadastrar_venda(produtos)
+        elif opcao == "2":
+            consultar_vendas()
+        elif opcao == "0":
+            break
+        else:
+            print("\nOpção inválida!")
+
+
 def exibir_menu():
     print("\n================================")
     print("       SISTEMA PETVIDA")
@@ -178,7 +203,7 @@ def iniciar_sistema():
         elif opcao == "4":
             menu_estoque()
         elif opcao == "5":
-            print("\nMódulo de vendas em desenvolvimento.")
+            menu_vendas()
         elif opcao == "6":
             print("\nMódulo de relatórios em desenvolvimento.")
         elif opcao == "0":
